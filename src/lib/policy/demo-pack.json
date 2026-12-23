@@ -1,0 +1,70 @@
+{
+  "pack": {
+    "name": "AegisSpec Core Engineering Controls",
+    "version": "1.0.0",
+    "description": "Original engineering security controls for pull request review (secret hygiene, authorization, sensitive-data logging, transport/storage, and safe error handling). Not a legal compliance certification.",
+    "status": "approved"
+  },
+  "controls": [
+    {
+      "controlId": "AEGIS-SEC-01",
+      "sectionRef": "1.1",
+      "title": "Prohibit hardcoded credentials and API tokens in source code",
+      "category": "secret_hygiene",
+      "sourceType": "internal",
+      "sourceTitle": "AegisSpec Secure Engineering Baseline",
+      "publisher": "AegisSpec Engineering",
+      "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+      "versionLabel": "v1.0.0",
+      "content": "Credentials, API keys, private keys, webhook secrets, and OAuth client secrets must never be hardcoded in application source files, configuration files, or tests using real keys. Load secrets exclusively from environment variables or a dedicated secret manager at runtime, and redact matched credential material before logging or displaying evidence."
+    },
+    {
+      "controlId": "AEGIS-SEC-02",
+      "sectionRef": "1.2",
+      "title": "Enforce server-side authentication and resource ownership checks",
+      "category": "access_control",
+      "sourceType": "engineering_guidance",
+      "sourceTitle": "OWASP Authorization Cheat Sheet",
+      "publisher": "OWASP Foundation",
+      "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "versionLabel": "v1.0.0",
+      "content": "Every protected API route handler, server action, and data query must authenticate the caller on the server and verify resource ownership or authorization before reading or mutating tenant records. Never rely solely on client-supplied user IDs, repository IDs, or UI-level hiding to enforce access control."
+    },
+    {
+      "controlId": "AEGIS-SEC-03",
+      "sectionRef": "1.3",
+      "title": "Prevent logging of secrets, tokens, and sensitive personal fields",
+      "category": "sensitive_data",
+      "sourceType": "engineering_guidance",
+      "sourceTitle": "OWASP Logging Cheat Sheet",
+      "publisher": "OWASP Foundation",
+      "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+      "versionLabel": "v1.0.0",
+      "content": "Application logs, error diagnostics, and audit trails must exclude raw passwords, bearer tokens, session cookies, private keys, API secrets, and unnecessary personal data. Use safe identifiers such as request IDs and redacted summaries instead of dumping full request bodies or credential objects."
+    },
+    {
+      "controlId": "AEGIS-SEC-04",
+      "sectionRef": "1.4",
+      "title": "Protect credentials and sensitive data in transit and cookie storage",
+      "category": "transport_storage",
+      "sourceType": "engineering_guidance",
+      "sourceTitle": "OWASP Transport Layer Security Cheat Sheet",
+      "publisher": "OWASP Foundation",
+      "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html",
+      "versionLabel": "v1.0.0",
+      "content": "Use HTTPS/TLS for external API calls, webhooks, and OAuth callbacks. Avoid disabling TLS certificate verification or downgrading to unencrypted HTTP for sensitive traffic. Session and state cookies must use HttpOnly, SameSite, and Secure attributes in production environments."
+    },
+    {
+      "controlId": "AEGIS-SEC-05",
+      "sectionRef": "1.5",
+      "title": "Validate untrusted inputs and return safe error responses",
+      "category": "input_error_handling",
+      "sourceType": "engineering_guidance",
+      "sourceTitle": "OWASP Error Handling Cheat Sheet",
+      "publisher": "OWASP Foundation",
+      "sourceUrl": "https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html",
+      "versionLabel": "v1.0.0",
+      "content": "Validate external inputs, query parameters, webhook payloads, and model outputs at runtime using strict schemas. Error responses returned to browsers or external callers must use structured error codes and generic safe messages without exposing stack traces, SQL errors, or environment configuration."
+    }
+  ]
+}
